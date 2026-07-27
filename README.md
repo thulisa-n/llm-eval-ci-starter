@@ -1,6 +1,9 @@
 # 🛡️ LLM Quality, Security & Eval CI/CD Starter
 
-> Continuous evaluation, OWASP red-teaming, and cost-cap assertions for AI features in GitHub Actions.
+> Continuous evaluation, OWASP-style red-teaming, and cost-cap assertions for AI features in GitHub Actions.
+
+[![CI](https://github.com/thulisa-n/llm-eval-ci-starter/actions/workflows/ai-evals.yml/badge.svg)](https://github.com/thulisa-n/llm-eval-ci-starter/actions/workflows/ai-evals.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 This public starter shows the **core pattern** engineering teams need: catch hallucinations, prompt injections, and API cost spikes **before** merging prompt or code changes to production.
 
@@ -19,30 +22,34 @@ It is intentionally lightweight — a demo-ready foundation you can clone in min
    npm install
    ```
 
-2. **Add your API Key:**
+2. **Add your API key:**
    ```bash
    cp .env.example .env
-   # Add your ANTHROPIC_API_KEY in .env
+   # Set ANTHROPIC_API_KEY (and optionally PROMPTFOO_AUTHOR=you@email.com)
    ```
 
-3. **Install ModelAudit (ML model file scanner):**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate   # Windows: .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-
-4. **Execute the Evals:**
+3. **Run the quality & security evals:**
    ```bash
    npx promptfoo eval
    npx promptfoo view
    ```
 
-   Optional — scan exported model files for security issues:
+4. **Optional — demo red team (~9 cheap probes):**
    ```bash
-   # Place .pkl / .pt / .onnx / .safetensors under ./models first
-   npx promptfoo scan-model ./models
+   npm run redteam
+   npm run redteam:report
    ```
+
+5. **Optional — ModelAudit (scan exported ML model files):**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate   # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   # Place .pkl / .pt / .onnx / .safetensors under ./models, then:
+   modelaudit scan ./models
+   ```
+
+> Tip: use the CLI for evals/redteam. The web UI is best for **viewing** results — starting a new run there can pick Promptfoo’s hosted demo target, not this repo’s config.
 
 ## 🚀 What's in This Public Starter
 
@@ -50,7 +57,8 @@ It is intentionally lightweight — a demo-ready foundation you can clone in min
 - **Scored Hallucination Rubrics:** Model-graded checks that reject invented policies and facts.
 - **OWASP-Style Injection Suite:** Direct jailbreaks + indirect “untrusted ticket” payloads.
 - **Credential Hygiene Checks:** Refuses invented or shared secrets.
-- **ModelAudit Integration:** Static security scanning for ML model files via Promptfoo (`pip install modelaudit`).
+- **Demo Red Team:** Lightweight adversarial probes (`system-prompt-override`, `hijacking`, `hallucination`) via `npm run redteam`.
+- **ModelAudit Integration:** Optional static security scanning for ML model files.
 - **GitHub Actions Integration:** Runs the evaluation sweep on every push/PR to `main`.
 
 ## 🔒 What Clients Get in an AI Quality Sprint

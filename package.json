@@ -8,7 +8,9 @@
   "scripts": {
     "eval": "promptfoo eval -c promptfooconfig.yaml",
     "eval:ci": "promptfoo eval -c promptfooconfig.yaml --no-write",
-    "view": "promptfoo view"
+    "view": "promptfoo view",
+    "redteam": "promptfoo redteam run -c promptfooconfig.yaml",
+    "redteam:report": "promptfoo redteam report"
   },
   "keywords": [
     "llm",
