@@ -17,7 +17,7 @@
     "ai-quality",
     "eval"
   ],
-  "author": "Thulisa Nikani (RethinkIT)",
+  "author": "Thulisa Nikani",
   "license": "MIT",
   "devDependencies": {
     "promptfoo": "^0.121.19"

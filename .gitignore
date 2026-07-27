@@ -1,6 +1,9 @@
 node_modules/
+.venv/
 .env
 .promptfoo/
 dist/
 *.log
 .DS_Store
+__pycache__/
+*.pyc

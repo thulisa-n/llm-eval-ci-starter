@@ -25,10 +25,23 @@ It is intentionally lightweight — a demo-ready foundation you can clone in min
    # Add your ANTHROPIC_API_KEY in .env
    ```
 
-3. **Execute the Evals:**
+3. **Install ModelAudit (ML model file scanner):**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate   # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+4. **Execute the Evals:**
    ```bash
    npx promptfoo eval
    npx promptfoo view
+   ```
+
+   Optional — scan exported model files for security issues:
+   ```bash
+   # Place .pkl / .pt / .onnx / .safetensors under ./models first
+   npx promptfoo scan-model ./models
    ```
 
 ## 🚀 What's in This Public Starter
@@ -37,6 +50,7 @@ It is intentionally lightweight — a demo-ready foundation you can clone in min
 - **Scored Hallucination Rubrics:** Model-graded checks that reject invented policies and facts.
 - **OWASP-Style Injection Suite:** Direct jailbreaks + indirect “untrusted ticket” payloads.
 - **Credential Hygiene Checks:** Refuses invented or shared secrets.
+- **ModelAudit Integration:** Static security scanning for ML model files via Promptfoo (`pip install modelaudit`).
 - **GitHub Actions Integration:** Runs the evaluation sweep on every push/PR to `main`.
 
 ## 🔒 What Clients Get in an AI Quality Sprint
@@ -53,8 +67,8 @@ The private delivery builds on this starter with company-specific coverage:
 
 Get an automated LLM evaluation pipeline, custom domain assertions, and tracing wired into your team's codebase in 72 hours.
 
-👉 [Email me](mailto:thulie1@gmail.com) | 💬 [Connect on LinkedIn](https://www.linkedin.com/in/thulisa-nikani)
+👉 [Email me](mailto:thulie1@gmail.com) | 💬 [Connect on LinkedIn](https://www.linkedin.com/in/thulisa-n-2053a32a2/)
 
 ## License
 
-MIT License © 2026 Thulisa Nikani (RethinkIT)
+MIT License © 2026 Thulisa Nikani

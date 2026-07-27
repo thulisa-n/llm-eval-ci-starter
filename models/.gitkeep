@@ -1,0 +1,3 @@
+# Drop exported model files here (e.g. .pkl, .pt, .onnx, .safetensors)
+# then run: npx promptfoo scan-model ./models
+# Keep this folder for CI readiness; ModelAudit skips empty scans gracefully when no files exist.

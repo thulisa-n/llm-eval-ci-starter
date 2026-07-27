@@ -1,0 +1,3 @@
+# ModelAudit — static security scanner for ML model files (Promptfoo companion)
+# Docs: https://www.promptfoo.dev/docs/model-audit/
+modelaudit>=0.2.0
