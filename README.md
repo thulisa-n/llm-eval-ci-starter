@@ -7,7 +7,9 @@
 
 This public starter shows the **core pattern** engineering teams need: catch hallucinations, prompt injections, and API cost spikes **before** merging prompt or code changes to production.
 
-It is intentionally lightweight — a demo-ready foundation you can clone in minutes. The full **AI Quality Sprint** (domain assertions, governance score gates, Langfuse tracing, and private CI hardening) is delivered as a custom engagement.
+It is intentionally lightweight — a demo-ready foundation you can clone in minutes. **Langfuse observability is not wired in this public repo on purpose** (keeps the clone-and-run path to one API key). Tracing + deeper governance land in the private **AI Quality Sprint** delivery planned next.
+
+The full sprint (domain assertions, governance score gates, Langfuse tracing, and private CI hardening) is delivered as a custom engagement.
 
 ---
 
@@ -61,6 +63,8 @@ It is intentionally lightweight — a demo-ready foundation you can clone in min
 - **ModelAudit Integration:** Optional static security scanning for ML model files.
 - **GitHub Actions Integration:** Runs the evaluation sweep on every push/PR to `main`.
 
+**Not included here (by design):** Langfuse tracing / production observability. `.env.example` has placeholder keys only — full wiring is part of the AI Quality Sprint.
+
 ## 🔒 What Clients Get in an AI Quality Sprint
 
 The private delivery builds on this starter with company-specific coverage:
@@ -68,7 +72,7 @@ The private delivery builds on this starter with company-specific coverage:
 - Custom domain assertions and critic-style score thresholds  
 - Governance-style allow/block gates for high-risk AI changes  
 - Broader red-team suites mapped to your product risks  
-- Observability (e.g. Langfuse) wired into your pipeline  
+- **Langfuse (or equivalent) tracing wired into your eval + app pipeline**  
 - Hand-off docs so your team owns the eval suite after the sprint  
 
 ## 💼 Book an AI Quality Sprint
