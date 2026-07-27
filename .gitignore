@@ -7,3 +7,12 @@ dist/
 .DS_Store
 __pycache__/
 *.pyc
+models/*.json
+models/*.pkl
+models/*.pt
+models/*.pth
+models/*.onnx
+models/*.bin
+models/*.safetensors
+!models/.gitkeep
+redteam.yaml
