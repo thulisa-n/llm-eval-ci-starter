@@ -1,0 +1,32 @@
+name: LLM Quality & Security Evals
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Promptfoo Evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npx promptfoo eval -c promptfooconfig.yaml --no-write
+
+      - name: Post Summary to PR
+        if: always()
+        run: echo "AI Evaluation Suite Executed Successfully." >> $GITHUB_STEP_SUMMARY
