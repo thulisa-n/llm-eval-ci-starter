@@ -1,0 +1,25 @@
+{
+  "name": "llm-eval-ci-starter",
+  "version": "1.0.0",
+  "description": "Production-grade LLM evaluation, security guardrails, and cost controls in CI/CD using Promptfoo and Langfuse.",
+  "engines": {
+    "node": "^20.20.0 || >=22.22.0"
+  },
+  "scripts": {
+    "eval": "promptfoo eval -c promptfooconfig.yaml",
+    "eval:ci": "promptfoo eval -c promptfooconfig.yaml --no-write",
+    "view": "promptfoo view"
+  },
+  "keywords": [
+    "llm",
+    "promptfoo",
+    "ci-cd",
+    "ai-quality",
+    "eval"
+  ],
+  "author": "Thulisa Nikani",
+  "license": "MIT",
+  "devDependencies": {
+    "promptfoo": "^0.121.19"
+  }
+}
