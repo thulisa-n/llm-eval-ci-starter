@@ -63,6 +63,16 @@ The full sprint (domain assertions, governance score gates, Langfuse tracing, an
 - **ModelAudit Integration:** Optional static security scanning for ML model files.
 - **GitHub Actions Integration:** Runs the evaluation sweep on every push/PR to `main`.
 
+```text
+  [ PR / Code Push ]
+         │
+         ▼
+  [ GitHub Actions Runner ] ──► [ Promptfoo Evals: Latency / Cost / Injections ]
+         │
+         ├──► PASS ──► Merge Allowed
+         └──► FAIL ──► Block PR + Post Audit Summary
+```
+
 **Not included here (by design):** Langfuse tracing / production observability. `.env.example` has placeholder keys only — full wiring is part of the AI Quality Sprint.
 
 ## 🔒 What Clients Get in an AI Quality Sprint
