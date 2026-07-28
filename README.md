@@ -51,6 +51,14 @@ The full sprint (domain assertions, governance score gates, Langfuse tracing, an
    modelaudit scan ./models
    ```
 
+6. **Optional — AI Attack Surface scan (no API key required):**
+   ```bash
+   # One-shot (no install):
+   uvx --from apisec-ai-surface ai-surface scan .
+   # Or after pip install -r requirements.txt:
+   ai-surface scan . --fail-on high
+   ```
+
 > Tip: use the CLI for evals/redteam. The web UI is best for **viewing** results — starting a new run there can pick Promptfoo’s hosted demo target, not this repo’s config.
 
 ## 🚀 What's in This Public Starter
@@ -61,13 +69,18 @@ The full sprint (domain assertions, governance score gates, Langfuse tracing, an
 - **Credential Hygiene Checks:** Refuses invented or shared secrets.
 - **Demo Red Team:** Lightweight adversarial probes (`system-prompt-override`, `hijacking`, `hallucination`) via `npm run redteam`.
 - **ModelAudit Integration:** Optional static security scanning for ML model files.
+- **AI Attack Surface & AI-BOM Mapping:** Integrates `ai-surface` to statically audit LLM calls, MCP tools, and vector DB exposure at PR time, mapping findings to OWASP LLM Top 10 & NIST AI RMF.
 - **GitHub Actions Integration:** Runs the evaluation sweep on every push/PR to `main`.
 
 ```text
   [ PR / Code Push ]
          │
          ▼
-  [ GitHub Actions Runner ] ──► [ Promptfoo Evals: Latency / Cost / Injections ]
+  [ GitHub Actions Runner ]
+         │
+         ├──► [ ai-surface ] ──► AI attack surface / AI-BOM (fail on high)
+         ├──► [ Promptfoo Evals ] ──► Latency / Cost / Injections / Redteam
+         └──► [ ModelAudit ] ──► ML model file scan (when ./models has binaries)
          │
          ├──► PASS ──► Merge Allowed
          └──► FAIL ──► Block PR + Post Audit Summary
