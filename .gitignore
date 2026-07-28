@@ -16,3 +16,5 @@ models/*.bin
 models/*.safetensors
 !models/.gitkeep
 redteam.yaml
+.ai-inventory.md
+.ai-surface-baseline.json

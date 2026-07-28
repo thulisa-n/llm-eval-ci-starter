@@ -1,3 +1,7 @@
 # ModelAudit — static security scanner for ML model files (Promptfoo companion)
 # Docs: https://www.promptfoo.dev/docs/model-audit/
 modelaudit>=0.2.0
+
+# AI Surface — static AI attack-surface / AI-BOM scanner for LLM calls, MCP, keys
+# Docs: https://github.com/apisec-inc/AI-Surface
+apisec-ai-surface>=0.1.0
