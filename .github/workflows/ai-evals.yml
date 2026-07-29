@@ -39,6 +39,21 @@ jobs:
         run: |
           npx promptfoo eval -c promptfooconfig.yaml --no-write
 
+      - name: Run Promptfoo Red Team
+        # Demo-sized suite (~9 probes). Keep plugins/numTests small so public CI stays cheap.
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npx promptfoo redteam run -c promptfooconfig.yaml -o redteam-output.json
+
+      - name: Upload Red Team Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: redteam-results
+          path: redteam-output.json
+          if-no-files-found: ignore
+
       - name: Scan Model Files (ModelAudit)
         # Runs when binary/exported models are present under ./models
         run: |
@@ -50,4 +65,14 @@ jobs:
 
       - name: Post Summary to PR
         if: always()
-        run: echo "AI Evaluation Suite Executed Successfully." >> $GITHUB_STEP_SUMMARY
+        run: |
+          {
+            echo "## AI Evaluation Suite"
+            echo ""
+            echo "| Gate | What it checks |"
+            echo "|---|---|"
+            echo "| ai-surface | Static AI attack-surface / AI-BOM scan (fail on high) |"
+            echo "| Promptfoo evals | Latency, cost caps, hallucination rubrics, injection + credential hygiene |"
+            echo "| Promptfoo red team | Demo adversarial probes (system-prompt-override, hijacking, hallucination) |"
+            echo "| ModelAudit | Optional ML model file scan when ./models has binaries |"
+          } >> "$GITHUB_STEP_SUMMARY"
