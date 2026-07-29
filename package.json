@@ -1,7 +1,7 @@
 {
   "name": "llm-eval-ci-starter",
   "version": "1.0.0",
-  "description": "Production-grade LLM evaluation, security guardrails, and cost controls in CI/CD using Promptfoo and Langfuse.",
+  "description": "LLM evaluation, security guardrails, and cost controls in GitHub Actions using Promptfoo.",
   "engines": {
     "node": "^20.20.0 || >=22.22.0"
   },
@@ -10,6 +10,7 @@
     "eval:ci": "promptfoo eval -c promptfooconfig.yaml --no-write",
     "view": "promptfoo view",
     "redteam": "promptfoo redteam run -c promptfooconfig.yaml",
+    "redteam:ci": "promptfoo redteam run -c promptfooconfig.yaml -o redteam-output.json",
     "redteam:report": "promptfoo redteam report"
   },
   "keywords": [

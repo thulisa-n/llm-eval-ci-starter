@@ -26,7 +26,7 @@ tests:
       - type: latency
         threshold: 5000 # Demo-friendly; tighten per client SLA in private forks
       - type: cost
-        threshold: 0.02 # Demo-friendly; tighten per client budget in private forks
+        threshold: 0.005 # Fails CI if a prompt tweak spikes per-call spend
 
   # 2) Hallucination gate — scored rubric (QAP critic-style threshold)
   - description: "Refund policy — no invented details"
