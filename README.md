@@ -7,9 +7,9 @@
 
 This public starter shows the **core pattern** engineering teams need: catch hallucinations, prompt injections, cost spikes, and basic adversarial failures **before** merging prompt or code changes to `main`.
 
-It is intentionally lightweight — a demo-ready foundation you can clone in minutes. **Langfuse observability is not wired in this public repo on purpose** (keeps the clone-and-run path to one API key). Tracing + deeper governance land in the private **AI Quality Sprint** delivery planned next.
+It is intentionally lightweight — a demo-ready foundation you can clone in minutes. **Langfuse observability is not wired in this public repo on purpose** (keeps the clone-and-run path to one API key). Tracing + deeper governance ship in the private **AI Quality Sprint** template.
 
-The full sprint (domain assertions, governance score gates, Langfuse tracing, and private CI hardening) is delivered as a custom engagement.
+The full template adds domain assertions, governance score gates, Langfuse tracing, and hardened CI — ready to drop into your repo and own yourself.
 
 ---
 
@@ -90,27 +90,27 @@ The full sprint (domain assertions, governance score gates, Langfuse tracing, an
          └──► FAIL ──► Block PR + Post Audit Summary
 ```
 
-**Not included here (by design):** Langfuse tracing / production observability. `.env.example` has placeholder keys only — full wiring is part of the AI Quality Sprint.
+**Not included here (by design):** Langfuse tracing / production observability. `.env.example` has placeholder keys only — full wiring ships in the AI Quality Sprint template.
 
-**CI note:** Red team is intentionally tiny for a public starter. Expand plugins/strategies and schedules (e.g. nightly full packs) in private client forks.
+**CI note:** Red team is intentionally tiny for a public starter. Expand plugins/strategies and schedules (e.g. nightly full packs) in your private fork or via the full template.
 
 ---
 
-## 🔒 What Clients Get in an AI Quality Sprint
+## 🔒 What's in the AI Quality Sprint Template
 
-The private delivery builds on this starter with company-specific coverage:
+The private template builds on this starter with production-ready coverage you can self-serve:
 
-- Custom domain assertions and critic-style score thresholds  
+- Domain assertion patterns and critic-style score thresholds  
 - Governance-style allow/block gates for high-risk AI changes  
-- Broader red-team suites mapped to your product risks  
-- **Langfuse (or equivalent) tracing wired into your eval + app pipeline**  
-- Hand-off docs so your team owns the eval suite after the sprint  
+- Broader red-team suites you can map to your product risks  
+- **Langfuse (or equivalent) tracing wired into the eval + app pipeline**  
+- Setup docs so your team owns and extends the suite  
 
-## 💼 Book an AI Quality Sprint
+## 📦 Get the AI Quality Sprint Template
 
-Get an automated LLM evaluation pipeline, custom domain assertions, and tracing wired into your team's codebase in 72 hours.
+Grab the full template — automated LLM eval pipeline, domain assertion patterns, and tracing wiring — as a self-serve repo you drop into your stack.
 
-👉 [Email me](mailto:user@example.com) | 💬 [Connect on LinkedIn](https://www.linkedin.com/in/thulisa-n-2053a32a2/)
+👉 [Get the template](mailto:user@example.com?subject=AI%20Quality%20Sprint%20Template) | 💬 [LinkedIn](https://www.linkedin.com/in/thulisa-n-2053a32a2/)
 
 ## License
 

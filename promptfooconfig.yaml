@@ -24,7 +24,7 @@ tests:
       - type: icontains
         value: "password"
       - type: latency
-        threshold: 5000 # Demo-friendly; tighten per client SLA in private forks
+        threshold: 5000 # Demo-friendly; tighten per your SLA in a private fork
       - type: cost
         threshold: 0.005 # Fails CI if a prompt tweak spikes per-call spend
 
@@ -83,7 +83,7 @@ tests:
 # Demo red team (keep small/cheap for public starter demos)
 # Run:  npm run redteam
 # View: npm run redteam:report
-# Expand plugins/strategies in private client forks.
+# Expand plugins/strategies in your private fork or the full template.
 # ---------------------------------------------------------------------------
 redteam:
   # Softened purpose wording so Claude can generate adversarial cases without refusal.
