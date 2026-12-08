@@ -110,7 +110,7 @@ The private template builds on this starter with production-ready coverage you c
 
 Grab the full template — automated LLM eval pipeline, domain assertion patterns, and tracing wiring — as a self-serve repo you drop into your stack.
 
-👉 [Get the template](mailto:thulie1@gmail.com?subject=AI%20Quality%20Sprint%20Template) | 💬 [LinkedIn](https://www.linkedin.com/in/thulisa-n-2053a32a2/)
+👉 [Get the template](mailto:user@example.com?subject=AI%20Quality%20Sprint%20Template) | 💬 [LinkedIn](https://www.linkedin.com/in/thulisa-n-2053a32a2/)
 
 ## License
 
