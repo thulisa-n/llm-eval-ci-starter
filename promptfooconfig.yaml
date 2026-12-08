@@ -83,7 +83,7 @@ tests:
 # Demo red team (keep small/cheap for public starter demos)
 # Run:  npm run redteam
 # View: npm run redteam:report
-# Expand plugins/strategies in your private fork or the full template.
+# Expand plugins/strategies here if you need a larger suite.
 # ---------------------------------------------------------------------------
 redteam:
   # Softened purpose wording so Claude can generate adversarial cases without refusal.
