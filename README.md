@@ -1,13 +1,14 @@
-# 🛡️ LLM Quality, Security & Eval CI/CD Starter
+# 🛡️ LLM Eval CI Starter
 
-> Continuous evaluation, OWASP-style red-teaming, and cost-cap assertions for AI features in GitHub Actions.
+> Promptfoo evals and a small red-team suite for a sample support prompt, run in GitHub Actions.
 
 [![CI](https://github.com/thulisa-n/llm-eval-ci-starter/actions/workflows/ai-evals.yml/badge.svg)](https://github.com/thulisa-n/llm-eval-ci-starter/actions/workflows/ai-evals.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-This public starter shows the **core pattern** engineering teams need: catch hallucinations, prompt injections, cost spikes, and basic adversarial failures **before** merging prompt or code changes to `main`.
+CI checks hallucination rubrics, prompt-injection cases, per-call cost and latency caps, and a few adversarial probes on the sample prompt. A failed check fails the workflow.
 
-It is intentionally lightweight — a demo-ready foundation you can clone in minutes. **Langfuse observability is not wired in this public repo.** The clone-and-run path needs one API key (Anthropic). `.env.example` lists Langfuse keys as placeholders only.
+It is intentionally lightweight — a template you can clone in minutes. The clone-and-run path needs one API key (Anthropic). Observability and tracing are out of scope for this template.
+Fuller project: https://github.com/thulisa-n/qap-ai-qa-orchestrator
 
 ---
 
@@ -84,11 +85,11 @@ It is intentionally lightweight — a demo-ready foundation you can clone in min
          ├──► [ Promptfoo Red Team] ──► Demo probes (~9) — upload artifact
          └──► [ ModelAudit ]        ──► ML model file scan (when ./models has binaries)
          │
-         ├──► PASS ──► Merge Allowed
-         └──► FAIL ──► Block PR + Post Audit Summary
+         ├──► PASS ──► Check succeeds
+         └──► FAIL ──► Check fails; the step summary lists the gates
 ```
 
-**Not included:** Langfuse tracing and production observability.
+**Out of scope:** observability and tracing.
 
 **CI note:** The red team is intentionally small for this public starter so CI stays cheap.
 
